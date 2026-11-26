@@ -208,28 +208,28 @@ class OlleeRuntime {
 
   // --- Feedback ---
 
-  beep() {
-    if (this.wf.state.audioDisabled) {
-      this.log('muted beep()');
-      return;
-    }
-    this.log('beep()');
-    this._flashElement(this.wf.root, 'wf-beep-flash');
-    this.wf.showAudio(BEEP_ICON_MS);
-    this._playBeep(2048);
-  }
+  // forge_beep_audio_flags in espruino_embedded.c: while the face is on
+  // screen its beeps ignore mute (and Do Not Disturb, which the emulator
+  // doesn't model); a background beep follows the mute setting.
+  beep() { this._beep('beep()', 2048); }
 
   // buzzer_beep_very_short: same length as beep(), but an LPTIM period of 8
   // instead of 16 ticks, so about 4 kHz rather than 2 kHz.
-  beepShort() {
+  beepShort() { this._beep('beepShort()', 4096); }
+
+  _beep(name, frequency) {
     if (this.wf.state.audioDisabled) {
-      this.log('muted beepShort()');
-      return;
+      if (!this.active()) {
+        this.log(`muted ${name} (background)`);
+        return;
+      }
+      this.log(`${name} (watch muted, played: face is active)`);
+    } else {
+      this.log(name);
     }
-    this.log('beepShort()');
     this._flashElement(this.wf.root, 'wf-beep-flash');
     this.wf.showAudio(BEEP_ICON_MS);
-    this._playBeep(4096);
+    this._playBeep(frequency);
   }
 
   led_on() { this.wf.setLed(true); this.log('led_on()'); }

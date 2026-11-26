@@ -91,8 +91,8 @@ All draw calls do nothing while `Ollee.active()` is `false`. See
 
 | Call | Does |
 | --- | --- |
-| `Ollee.beep()` | Short beep. Silent if the watch is muted. |
-| `Ollee.beepShort()` | Very short beep. Silent if the watch is muted. |
+| `Ollee.beep()` | Short beep (about 2 kHz). Plays even if the watch is muted or in Do Not Disturb while your face is on screen. From a background handler it follows the mute and Do Not Disturb settings. |
+| `Ollee.beepShort()` | Very short, higher beep (about 4 kHz). Same mute rules as `beep()`. |
 | `Ollee.led_on()` | Turns the LED on (stays on) |
 | `Ollee.led_off()` | Turns the LED off |
 

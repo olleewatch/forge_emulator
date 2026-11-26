@@ -118,7 +118,9 @@ such as nRF Connect works for testing. See
   turned on notifications yet, so the data is likely lost. Wait for the
   phone's first `ble_rx` message, or send a little later.
 - Both can run in the background with `Ollee.subscribe`, for example to beep
-  when the phone goes out of range.
+  when the phone goes out of range. A beep from a background handler is
+  silent if the watch is muted or in Do Not Disturb; on screen, your face's
+  beeps play regardless.
 
 In the emulator, ticking **phone connected** fires `ble_connect()`, and
 unticking it fires `ble_disconnect()`.
