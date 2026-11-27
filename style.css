@@ -152,6 +152,15 @@ h1 { margin: 0 0 4px; font-size: 20px; }
   gap: 8px;
 }
 .clock-note { font-size: 13px; color: #9aa0a6; }
+.clock-format { font-size: 13px; color: #9aa0a6; display: flex; align-items: center; gap: 8px; }
+.clock-format select {
+  background: #101114;
+  color: #e6e6e6;
+  border: 1px solid #33363d;
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-size: 13px;
+}
 
 .databank-details { width: 100%; font-size: 13px; color: #9aa0a6; }
 .databank-details summary { cursor: pointer; text-align: center; }

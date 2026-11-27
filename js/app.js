@@ -484,6 +484,7 @@ function runScript(source) {
   ollee.bleConnected = () => bleConnectedBox.checked;
   ollee.onBleNotify = (bytes) => log(`BLE notify -> phone: ${formatBytes(bytes)}`);
   ollee.databankEntries = () => databankInputs.map((el) => el.value);
+  ollee.clockFormatSetting = () => Number(clockFormatSelect.value);
   // running is false on the home screen and while init() runs
   ollee.isActive = () => running;
 
@@ -742,6 +743,9 @@ const buttonTap = createMomentaryButton({
 const bleInput = document.getElementById('ble-input');
 const bleSendBtn = document.getElementById('ble-send-btn');
 const bleConnectedBox = document.getElementById('ble-connected');
+// The clock face's 12/24-hour setting that Ollee.clockFormat() reports. The
+// firmware's default is 24-hour (sm_clock_init).
+const clockFormatSelect = document.getElementById('clock-format');
 
 // Printable ASCII as-is, everything else as \xNN, so binary data is
 // readable in the log.

@@ -160,6 +160,8 @@ class OlleeRuntime {
     this.onBleNotify = null;
     // The databank entries' text (the Databank panel) - set by app.js
     this.databankEntries = () => [];
+    // The clock face's time format, 12 or 24 (the Clock panel) - set by app.js
+    this.clockFormatSetting = () => 24;
     // Whether the face is on screen - set by app.js
     this.isActive = () => true;
     // E_* bits subscribed with Ollee.subscribe (background delivery)
@@ -310,6 +312,13 @@ class OlleeRuntime {
     if (!Number.isFinite(i)) i = 0;
     if (i < 0 || i >= DATABANK_ENTRIES) return undefined;
     return String(this.databankEntries()[i] || '').slice(0, DATABANK_ENTRY_MAX_LEN);
+  }
+
+  // The clock face's time format (jswrap_ollee_clock_format /
+  // sm_clock_get_format): 12 for AM/PM, 24 for 24-hour. Read live from the
+  // Clock panel, since the user can change it on the clock face at any time.
+  clockFormat() {
+    return this.clockFormatSetting() === 12 ? 12 : 24;
   }
 
   // --- Forge BLE service (jswrap_ollee_send / forge_ble.c) ---

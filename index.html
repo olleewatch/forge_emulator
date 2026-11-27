@@ -53,6 +53,12 @@
           <button id="clock-hour-btn" type="button" title="Fire E_CLOCK_MINUTE then E_CLOCK_HOUR now, as on the hour (the time new Date() returns doesn't change)">Hour tick</button>
         </div>
         <span class="clock-note">Real ticks also fire at each minute and hour of this computer's clock.</span>
+        <label class="clock-format" title="The clock face's time format, as Ollee.clockFormat() returns it. Changing it doesn't redraw the face: the script reads it on its next draw.">Clock format
+          <select id="clock-format">
+            <option value="24" selected>24-hour (24)</option>
+            <option value="12">12-hour AM/PM (12)</option>
+          </select>
+        </label>
       </div>
 
       <div class="panel-section">

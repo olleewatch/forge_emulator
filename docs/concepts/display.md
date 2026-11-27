@@ -67,6 +67,30 @@ before.
 Draw calls do nothing while your face isn't on screen (during `init()`, or
 while another face is showing). See [Lifecycle](lifecycle.md).
 
+### Showing the time
+
+`Ollee.clockFormat()` returns `12` if the watch's clock face is set to 12-hour
+AM/PM time, or `24` for 24-hour time. To show a time the way the clock face
+does, light PM for afternoon hours in 12-hour mode and 24H in 24-hour mode:
+
+```js
+function drawTime() {
+  const d = new Date();
+  let h = d.getHours();
+  const ampm = Ollee.clockFormat() === 12;
+  Ollee.drawHR(!ampm);
+  Ollee.drawPM(ampm && h >= 12);
+  if (ampm) h = h % 12 || 12;   // 0 -> 12 AM, 13 -> 1 PM
+  const m = d.getMinutes();
+  Ollee.drawMain(String(h).padStart(2, ' ') + (m < 10 ? '0' : '') + m + '  ');
+  Ollee.drawColon(true);
+}
+```
+
+The user can change the format on the clock face while your script is loaded,
+so read it each time you draw (in `enter()` and `clock_minute()`, say) rather
+than once in `init()`. In the emulator, set it in the **Clock** panel.
+
 ## What characters look like
 
 - Open the **Character set** panel in the emulator to see all of the characters that are encoded
