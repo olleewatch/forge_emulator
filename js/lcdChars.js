@@ -108,7 +108,7 @@ const LCD_CHARACTER_SET = [
   60,   // { (overriden as "il" ligature)
   54,   // | (overriden as "ll" ligature)
   30,   // } (overriden as "li" ligature)
-  20,   // ~
+  1,   // ~
 ];
 
 // Which segment images actually exist/are ever lit for a given position:
@@ -185,6 +185,13 @@ function lcdSegmentsForPosition(position, character) {
   } else if (position === 1) {
     if (character === 'T') { segs.e = true; segs.f = true; segs.h = true; }
     if (character === 'B' || character === 'D' || character === '@' || character === 'R') segs.h = true;
+  } else if (position === 4 || position === 6) {
+    // Make consistent with firmware logic in these positions: segments a and
+    // d are only lit together - if just one of them is set, neither is shown.
+    if (segs.a !== segs.d) {
+      segs.a = false;
+      segs.d = false;
+    }
   }
 
   return segs;
