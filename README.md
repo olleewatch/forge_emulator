@@ -10,8 +10,24 @@ JavaScript interpreter, so your script runs on it as-is: no compiling, no SDK, n
 toolchain to install. Write a short script against the simple `Ollee` API (by hand
 or with an AI agent), test it in this browser emulator, then upload it to your watch.
 
-Status:
-- **Beta 2**: Emulator, plus uploading faces to the watch through the Ollee Watch app, and submitting them to the Forge App Store.
+## Status
+Ollee Watch Forge is still in **beta** (Beta 2). You can build and test faces in the
+emulator, upload them to your watch through the Ollee Watch app, and submit them to
+the Forge App Store.
+
+The Ollee Watch Forge App Store is coming in **early 2027**. In the meantime, you can
+try watch faces made by the community on Discord (see below).
+
+## Community watch faces
+Browse and download Forge watch faces on the
+[Ollee Watch Discord](https://discord.gg/rEbuwqAXTR), where the community list is kept.
+
+To put one on your watch:
+1. Join the Discord and download the face's `.js` file.
+2. Open the emulator (see [Quickstart](#quickstart)), click **Load file** and choose
+   the file, then click **Run** to try it.
+3. Click **Upload** and sign in with your Ollee Watch app account, then send the face
+   to your watch from the app.
 
 <!-- TODO: screenshot or GIF of the emulator running a watchface -->
 
