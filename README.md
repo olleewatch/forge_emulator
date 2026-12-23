@@ -22,12 +22,16 @@ try watch faces made by the community on Discord (see below).
 Browse and download Forge watch faces on the
 [Ollee Watch Discord](https://discord.gg/rEbuwqAXTR), where the community list is kept.
 
-To put one on your watch:
-1. Join the Discord and download the face's `.js` file.
-2. Open the emulator (see [Quickstart](#quickstart)), click **Load file** and choose
-   the file, then click **Run** to try it.
-3. Click **Upload** and sign in with your Ollee Watch app account, then send the face
-   to your watch from the app.
+Download the face's `.js` file from Discord, then load it onto your watch in one of
+two ways:
+
+- **Directly in the Ollee Watch app (no account needed).** Save the file to your
+  phone, then in the app go to **Settings > Forge Apps > Load from file** and
+  choose it.
+- **Through the emulator (Ollee Watch account needed).** Open the emulator (see
+  [Quickstart](#quickstart)), click **Load file** to choose the face and **Run** to
+  try it. Then click **Upload** and sign in. In the app, go to
+  **Settings > Forge Apps**, pick the face under **My Apps** and tap **Send to watch**.
 
 <!-- TODO: screenshot or GIF of the emulator running a watchface -->
 
