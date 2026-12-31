@@ -13,7 +13,7 @@
 // redrawn by clock_hour(), so the day count still rolls over at midnight.
 
 // Target: year, month (0-11), day, hour, minute, second
-var TARGET = new Date(2026, 11, 25, 0, 0, 0);   // 25 Dec 2026
+var TARGET = new Date(2027, 11, 25, 0, 0, 0);   // 25 Dec 2026
 const subscribe = E_A_SHORT + E_A_LONG + E_L_SHORT + E_BUTTONS + E_CLOCK_HOUR + E_CLOCK_SECOND;
 
 var timeMode = false;
