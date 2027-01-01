@@ -21,7 +21,28 @@
       <div class="panel-section">
         <span class="panel-label">output</span>
         <div id="watchface" class="watchface"></div>
-        <button id="charset-btn" class="charset-btn" type="button" aria-expanded="false" aria-controls="charset-panel">Character set</button>
+        <div class="output-row">
+          <button id="charset-btn" class="charset-btn" type="button" aria-expanded="false" aria-controls="charset-panel">Character set</button>
+          <!-- Screenshot of the display (js/screenshot.js) -->
+          <div class="shot">
+            <button id="shot-btn" class="shot-btn" type="button">Screenshot</button>
+            <button id="shot-options-btn" class="shot-options-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="shot-menu" aria-label="Screenshot options" title="Screenshot options">&#9662;</button>
+            <div id="shot-menu" class="shot-menu" role="menu" aria-label="Screenshot options" hidden>
+              <div class="shot-menu-heading" aria-hidden="true">Save to</div>
+              <div role="group" aria-label="Save to">
+                <button type="button" role="menuitemradio" data-pref="dest" data-value="file">File</button>
+                <button type="button" role="menuitemradio" data-pref="dest" data-value="clipboard">Clipboard</button>
+              </div>
+              <div class="shot-menu-sep" role="separator"></div>
+              <div class="shot-menu-heading" aria-hidden="true">Timer</div>
+              <div role="group" aria-label="Timer">
+                <button type="button" role="menuitemradio" data-pref="delay" data-value="0">None</button>
+                <button type="button" role="menuitemradio" data-pref="delay" data-value="5">5 Seconds</button>
+                <button type="button" role="menuitemradio" data-pref="delay" data-value="10">10 Seconds</button>
+              </div>
+            </div>
+          </div>
+        </div>
         <div id="charset-panel" class="charset-panel" hidden></div>
       </div>
 
@@ -289,6 +310,7 @@
   <script src="js/vendor/terser.bundle.min.js"></script>
   <script src="js/codeHighlight.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/screenshot.js"></script>
   <script src="js/forgeUpload.js"></script>
 </body>
 </html>

@@ -174,6 +174,29 @@ class WatchFace {
   setTap(v) { this.state.tap = v; this.render(); }
   setLed(on) { this.state.light = on; this.render(); }
 
+  // Draws what the face shows right now onto a size x size canvas, by
+  // default at the artwork's native 1024 px. Layers go in page order, each
+  // where the page lays it out: all are full-frame PNGs but the cardio GIF.
+  // A page opened from disk (file://) gets a tainted canvas that can't be
+  // read back or exported (SecurityError).
+  toCanvas(size = 1024) {
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = getComputedStyle(this.root).backgroundColor;
+    ctx.fillRect(0, 0, size, size);
+    const box = this.root.getBoundingClientRect();
+    const scale = size / box.width;
+    for (const el of this.root.querySelectorAll('img.wf-layer')) {
+      if (el.style.display === 'none' || !el.complete || !el.naturalWidth) continue;
+      const r = el.getBoundingClientRect();
+      ctx.drawImage(el, (r.left - box.left) * scale, (r.top - box.top) * scale,
+        r.width * scale, r.height * scale);
+    }
+    return canvas;
+  }
+
   render() {
     const s = this.state;
 

@@ -73,7 +73,8 @@ the script in the emulator:
 3. Press the on-screen buttons, or the keys `l` `m` `a` `t` (tilt) `p` (tap).
    Hold several keys at once for combos.
 4. Read the **log** panel. **Copy log** puts it on the clipboard so it can be
-   handed back to you.
+   handed back to you. **Screenshot** (under the display, or the key `s`) saves
+   a PNG of what the display shows, to hand back too.
 
 The Bluetooth panel sends BLE writes to `ble_rx`, and its **phone connected**
 box fires `ble_connect`/`ble_disconnect` when ticked or unticked. The Clock
