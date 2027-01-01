@@ -17,7 +17,7 @@ agents read it automatically when they work in the repo.
 
 3. Load the file in the emulator (**Load file**), click **Run**, and try it.
 4. If something's wrong, click **Copy log**, paste the log to the agent, and
-   describe what you saw.
+   describe what you saw. A **Screenshot** of the display shows it too.
 
 ## Option B: Chat assistant, no repo
 

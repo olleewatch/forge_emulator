@@ -340,8 +340,57 @@ button:disabled { opacity: 0.4; cursor: default; }
 .log-warn { color: #e0c07e; }
 
 /* Character set reference panel (js/charSetView.js) */
-.charset-btn { font-size: 12px; padding: 4px 8px; margin-top: 6px; }
+.output-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+
+.charset-btn { font-size: 12px; padding: 4px 8px; }
 .charset-btn.active { background: #1f2b3d; border-color: #7eb0e0; color: #7eb0e0; }
+
+/* Screenshot button + options menu (js/screenshot.js), like the macOS
+   Screenshot app's Options: one checked item per section. */
+.shot { position: relative; display: flex; }
+.shot-btn, .shot-options-btn { font-size: 12px; padding: 4px 8px; }
+.shot-btn { min-width: 84px; border-radius: 6px 0 0 6px; }
+.shot-options-btn { margin-left: -1px; padding: 4px 6px; border-radius: 0 6px 6px 0; }
+.shot-btn.active, .shot-options-btn[aria-expanded="true"] {
+  position: relative; /* its highlighted border over the neighbour's */
+  background: #1f2b3d;
+  border-color: #7eb0e0;
+  color: #7eb0e0;
+}
+
+.shot-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 10;
+  min-width: 150px;
+  padding: 4px;
+  background: #101114;
+  border: 1px solid #33363d;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+.shot-menu[hidden] { display: none; }
+.shot-menu-heading { padding: 4px 8px 2px; font-size: 11px; color: #9aa0a6; }
+.shot-menu-sep { margin: 4px 0; border-top: 1px solid #33363d; }
+.shot-menu [role="menuitemradio"] {
+  display: block;
+  width: 100%;
+  padding: 4px 8px 4px 24px;
+  position: relative;
+  text-align: left;
+  font-size: 13px;
+  background: none;
+  border: none;
+  border-radius: 4px;
+}
+.shot-menu [role="menuitemradio"]:hover,
+.shot-menu [role="menuitemradio"]:focus-visible { background: #1f2b3d; color: #7eb0e0; outline: none; }
+.shot-menu [role="menuitemradio"][aria-checked="true"]::before {
+  content: "\2713";
+  position: absolute;
+  left: 8px;
+}
 
 .charset-panel {
   width: 320px;

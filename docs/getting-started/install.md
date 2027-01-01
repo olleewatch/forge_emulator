@@ -26,8 +26,8 @@ terminal to stop it. The editor starts with the template face loaded. Use
 **Load file** to open other examples from the `examples/` folder.
 
 You can also double-click `index.html` to open it straight from disk. The
-emulator works the same way, but **Upload** doesn't: uploading to your watch
-needs the page served from `localhost`. See
+emulator works the same way, but **Upload** and **Screenshot** don't: they
+need the page served from `localhost`. See
 [Deploying to your watch](../guides/deploying-to-watch.md).
 
 ## 3. Try it
@@ -41,7 +41,7 @@ needs the page served from `localhost`. See
 
 | Panel | What it's for |
 | --- | --- |
-| **output** | The watch display. **Character set** shows how each character looks on the LCD. |
+| **output** | The watch display. **Character set** shows how each character looks on the LCD. **Screenshot** saves the display as a 1024 × 1024 PNG. Its ▾ menu saves it to a file or the clipboard, and sets a 5 or 10 second timer so you can press a button first. Keyboard: `s`, which also works while you hold the watch's keys. |
 | **input** | The watch's L, M and A buttons, plus TILT and TAP gestures. Keyboard: `l` `m` `a` `t` `p`. Click a button for a short press, or hold it down for a long press (1 s for A, 1.5 s for L). HOLD lights on the watch when the long press registers. |
 | **Bluetooth** | Plays a phone app writing to the watch, and toggles "phone connected" (which fires `ble_connect()`/`ble_disconnect()`). |
 | **Clock** | Fires minute/hour clock events on demand. |

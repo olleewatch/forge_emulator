@@ -260,16 +260,21 @@ async function saveTextToFile(text, suggestedName) {
     }
     return;
   }
-  const blob = new Blob([text], { type: 'text/javascript' });
+  downloadBlob(new Blob([text], { type: 'text/javascript' }), suggestedName);
+  log(`Downloaded ${suggestedName}`);
+}
+
+// A plain browser download, to the browser's downloads folder unless it
+// asks where to save.
+function downloadBlob(blob, name) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = suggestedName;
+  a.download = name;
   document.body.appendChild(a);
   a.click();
   a.remove();
   URL.revokeObjectURL(url);
-  log(`Downloaded ${suggestedName}`);
 }
 
 saveFileBtn.addEventListener('click', () => saveTextToFile(editor.value, getFileName()));
